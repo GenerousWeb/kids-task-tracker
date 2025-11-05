@@ -1,15 +1,48 @@
-import { KidsProvider } from "@/context/KidsContext";
-import { Stack } from "expo-router";
-import { PaperProvider } from "react-native-paper";
+
+import { Stack } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
+import { KidsProvider } from '../context/KidsContext';
 
 export default function RootLayout() {
-  return (<PaperProvider>
-      <KidsProvider>
-        <Stack>
-          <Stack.Screen name="HomeScreen" options={{ title: "Home" }} />
-          <Stack.Screen name="AddKidScreen" options={{ title: "Add Kid" }} />
-          <Stack.Screen name="KidDetailScreen" options={{ title: "Kid" }} />
-        </Stack>
-      </KidsProvider>
-    </PaperProvider>)
+  return (
+    <KidsProvider>
+      <StatusBar style="auto" />
+      <Stack>
+        <Stack.Screen 
+          name="index" 
+          options={{ 
+            title: "My Kids",
+            headerStyle: { backgroundColor: '#5C6BC0' },
+            headerTintColor: '#fff',
+            headerTitleStyle: { fontWeight: 'bold' }
+          }} 
+        />
+        <Stack.Screen 
+          name="add-kid" 
+          options={{ 
+            title: "Add New Kid",
+            presentation: 'modal',
+            headerStyle: { backgroundColor: '#5C6BC0' },
+            headerTintColor: '#fff'
+          }} 
+        />
+        <Stack.Screen 
+          name="kid/[id]" 
+          options={{ 
+            title: "Kid Details",
+            headerStyle: { backgroundColor: '#5C6BC0' },
+            headerTintColor: '#fff'
+          }} 
+        />
+        <Stack.Screen 
+          name="rewards" 
+          options={{ 
+            title: "Rewards",
+            headerStyle: { backgroundColor: '#5C6BC0' },
+            headerTintColor: '#fff'
+          }} 
+        />
+      </Stack>
+    </KidsProvider>
+  );
 }
